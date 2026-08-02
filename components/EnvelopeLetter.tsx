@@ -4,19 +4,23 @@ import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
 
 const paragraphs = [
-  "Happy Friendship Day, Shivam! 💙",
+ "Happy Friendship Day, Shivam! 💙
 
-  "Tu bohot accha hai. Sach kahu to social media par sabse zyada help tune hi meri ki hai. Jab bhi mujhe koi problem hoti hai, sabse pehle mujhe tera hi khayal aata hai.",
+Tu bohot accha hai. Tune social media par sabse zyada meri help ki hai. Jab bhi mujhe koi problem hoti hai, main sabse pehle tere paas hi aati hu, kyunki mujhe hamesha lagta hai ki tu kisi Spider-Man ki tarah mujhe har problem se bahar nikal lega.
 
-  "Kabhi kabhi lagta hai ki tu har problem ka solution dhoond leta hai. Shayad isliye mujhe hamesha yakeen rehta hai ki tu meri help karega.",
+Lekin ab lagta hai ki Spider-Man khud kisi problem me hai, aur shayad use bhi meri help ki zarurat hai.
 
-  "Mujhe pata hai ki aaj kal tu khud ek mushkil phase se guzar raha hai. Bas ek baat yaad rakhna... tu akela nahi hai.",
+Mujhe pata hai ki tu kisi badi problem se guzar raha hai aur us wajah se pareshan hai. Bas tu pareshan mat ho. Tere jaise acche insaano ke saath hamesha accha hi hota hai. Bhagwan kabhi acche logon ka bura nahi karte.
 
-  "Ho sakta hai main teri problem solve na kar paun, lekin agar meri baat se tujhe thoda bhi better feel ho, to main hamesha tere saath hoon.",
+Aur jo bhi pareshani ho, mujhse share kar. Ho sakta hai main teri problem theek na kar paun, lekin main itna zarur chahti hu ki meri baaton se tujhe thoda better feel ho.
 
-  "Stay happy Shivam. Seeing you happy makes me happy too. 💙",
+Tujhe shayad pata bhi nahi hai, lekin iss duniya me bohot log tujhe pyar karte hain. Tu bohot logon ke chehre par hasi laata hai. Isliye tu khud itna dukhi nahi reh sakta.
 
-  "Aur last me... main sach me bohot lucky hu ki mujhe tere jaisa dost mila. Thank you for always being there."
+Main dil se Bhagwan se pray karungi ki teri life me sab kuch accha ho, tu hamesha khush rahe aur har mushkil se bahar nikal aaye.
+
+Aur last me... main sach me bohot lucky hu ki mujhe tere jaisa dost mila. Thank you for always being there. 💙
+
+— Your Friend ⭐."
 ];
 
 export default function EnvelopeLetter() {
