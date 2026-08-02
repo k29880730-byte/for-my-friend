@@ -1,218 +1,234 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
+import { motion } from "framer-motion";
+import { Zap } from "lucide-react";
 
 export default function MagicPortal() {
-  const [active, setActive] = useState(false);
+  const [activated, setActivated] = useState(false);
 
   const activate = () => {
-    if (active) return;
+    if (activated) return;
 
-    setActive(true);
+    setActivated(true);
 
     setTimeout(() => {
-      document.getElementById("letter")?.scrollIntoView({
-        behavior: "smooth",
-      });
-    }, 1800);
+      document
+        .getElementById("letter")
+        ?.scrollIntoView({
+          behavior: "smooth",
+        });
+    }, 2200);
   };
 
   return (
-    <section className="relative flex h-screen items-center justify-center overflow-hidden">
+    <section
+      id="magic"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-6"
+    >
+      {/* Background Glow */}
 
-      {/* Orange Glow */}
+      <div className="absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[220px]" />
 
-      <motion.div
-        animate={{
-          scale: [1, 1.25, 1],
-          opacity: [0.25, 0.7, 0.25],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-        }}
-        className="absolute h-[700px] w-[700px] rounded-full bg-orange-500/20 blur-[160px]"
-      />
+      <div className="relative z-10 flex flex-col items-center">
 
-      {/* Outer Portal */}
-
-      <motion.div
-        animate={{
-          rotate: 360,
-          scale: active ? [1, 1.4, 2] : 1,
-        }}
-        transition={{
-          rotate: {
-            duration: active ? 1 : 10,
-            repeat: Infinity,
-            ease: "linear",
-          },
-          scale: {
-            duration: 1.2,
-          },
-        }}
-        className="absolute h-96 w-96 rounded-full border-[3px] border-orange-400"
-      />
-
-      {/* Inner Portal */}
-
-      <motion.div
-        animate={{
-          rotate: -360,
-        }}
-        transition={{
-          duration: active ? 0.7 : 6,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        className="absolute h-72 w-72 rounded-full border-2 border-yellow-300"
-      />
-
-      {/* Floating Sparks */}
-
-      {Array.from({ length: 28 }).map((_, i) => (
-        <motion.div
-          key={i}
-          animate={{
-            rotate: 360,
-          }}
-          transition={{
-            duration: 5 + i,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="absolute"
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-sm uppercase tracking-[0.45em] text-cyan-300"
         >
-          <motion.div
-            animate={{
-              y: [-4, 4, -4],
-              opacity: [0.4, 1, 0.4],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-            }}
-            className="h-2 w-2 rounded-full bg-orange-300 shadow-[0_0_10px_#fb923c]"
-            style={{
-              transform: `translateX(${145 + i * 3}px)`,
-            }}
-          />
-        </motion.div>
-      ))}
+          Energy Core
+        </motion.p>
 
-      {/* Magic Button */}
-
-      <motion.button
-        onClick={activate}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.95 }}
-        animate={{
-          boxShadow: [
-            "0 0 40px #fb923c",
-            "0 0 120px #fb923c",
-            "0 0 40px #fb923c",
-          ],
-          scale: active ? [1, 1.2, 0] : 1,
-        }}
-        transition={{
-          duration: active ? 1.4 : 2,
-          repeat: active ? 0 : Infinity,
-        }}
-        className="relative z-20 flex h-44 w-44 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-orange-500 via-amber-400 to-yellow-300"
-      >        {/* Magic Core */}
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 360],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="h-20 w-20 rounded-full bg-white blur-sm"
-        />
-
-        {/* Shine */}
-        <motion.div
-          animate={{
-            x: [-140, 140],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-          }}
-          className="absolute h-full w-10 rotate-12 bg-white/30 blur-md"
-        />
-
-        <span className="absolute -bottom-14 text-lg font-semibold text-orange-100">
-          Touch the Magic ✨
-        </span>
-      </motion.button>
-
-      {/* Explosion Ring */}
-      {active && (
-        <motion.div
+        <motion.h2
           initial={{
-            scale: 0,
+            opacity: 0,
+            y: 30,
+          }}
+          whileInView={{
             opacity: 1,
+            y: 0,
           }}
-          animate={{
-            scale: 6,
-            opacity: 0,
+          viewport={{
+            once: true,
           }}
           transition={{
-            duration: 0.8,
-            ease: "easeOut",
+            duration: .8,
           }}
-          className="absolute h-56 w-56 rounded-full border-[6px] border-orange-300 shadow-[0_0_120px_#fb923c]"
-        />
-      )}
+          className="mt-5 text-center text-6xl font-black"
+        >
+          Activate The
+          <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-500 bg-clip-text text-transparent">
+            {" "}Core
+          </span>
+        </motion.h2>
 
-      {/* Flying Sparks */}
-      {active &&
-        Array.from({ length: 24 }).map((_, i) => (
+        <p className="mt-6 max-w-xl text-center text-lg leading-8 text-slate-300">
+          Touch the Arc Core to release its energy
+          and unlock the next chapter.
+        </p>
+
+        <div className="relative mt-24 flex h-[420px] w-[420px] items-center justify-center">
+                    {/* OUTER RING */}
+
           <motion.div
-            key={i}
-            initial={{
-              x: 0,
-              y: 0,
-              opacity: 1,
-              scale: 1,
-            }}
             animate={{
-              x: Math.cos((i * 15 * Math.PI) / 180) * 260,
-              y: Math.sin((i * 15 * Math.PI) / 180) * 260,
-              opacity: 0,
-              scale: 0,
+              rotate: 360,
             }}
             transition={{
-              duration: 0.8,
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear",
             }}
-            className="absolute left-1/2 top-1/2 h-2 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-300 shadow-[0_0_20px_#fb923c]"
-            style={{
-              rotate: `${i * 15}deg`,
-            }}
+            className="absolute h-[390px] w-[390px] rounded-full border-2 border-cyan-400/20"
           />
-        ))}
 
-      {/* White Flash */}
-      {active && (
-        <motion.div
-          initial={{
-            opacity: 0,
+          {/* MIDDLE RING */}
+
+          <motion.div
+            animate={{
+              rotate: -360,
+            }}
+            transition={{
+              duration: 14,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="absolute h-[310px] w-[310px] rounded-full border border-blue-400/30"
+          />
+
+          {/* INNER RING */}
+
+          <motion.div
+            animate={{
+              rotate: 360,
+              scale: [1, 1.03, 1],
+            }}
+            transition={{
+              rotate: {
+                duration: 10,
+                repeat: Infinity,
+                ease: "linear",
+              },
+              scale: {
+                duration: 2,
+                repeat: Infinity,
+              },
+            }}
+            className="absolute h-[230px] w-[230px] rounded-full border border-cyan-300/40"
+          />
+
+          {/* GLOW */}
+
+          <motion.div
+            animate={{
+              scale: [1, 1.25, 1],
+              opacity: [.5,1,.5],
+            }}
+            transition={{
+              duration:2,
+              repeat:Infinity,
+            }}
+            className="absolute h-44 w-44 rounded-full bg-cyan-400 blur-[90px]"
+          />
+
+          {/* CORE */}
+
+          <motion.button
+            onClick={activate}
+            whileHover={{
+              scale:1.08,
+            }}
+            whileTap={{
+              scale:.95,
+            }}
+            className="relative z-20 flex h-36 w-36 items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 via-blue-500 to-indigo-700 shadow-[0_0_80px_rgba(56,189,248,.65)]"
+          >
+
+            <Zap
+              size={58}
+              className="text-white"
+            />
+
+          </motion.button>
+                    {/* Energy Burst */}
+          {activated &&
+            Array.from({ length: 40 }).map((_, i) => (
+              <motion.div
+                key={i}
+                initial={{
+                  opacity: 0,
+                  scale: 0,
+                  x: 0,
+                  y: 0,
+                }}
+                animate={{
+                  opacity: [0, 1, 0],
+                  scale: [0, 1.4, 0],
+                  x: Math.cos((i * 9 * Math.PI) / 180) * 220,
+                  y: Math.sin((i * 9 * Math.PI) / 180) * 220,
+                }}
+                transition={{
+                  duration: 1.4,
+                  ease: "easeOut",
+                }}
+                className="absolute text-2xl"
+              >
+                ✨
+              </motion.div>
+            ))}
+
+          {/* Shockwave */}
+          {activated && (
+            <motion.div
+              initial={{
+                scale: 0,
+                opacity: 0.8,
+              }}
+              animate={{
+                scale: 7,
+                opacity: 0,
+              }}
+              transition={{
+                duration: 1.2,
+              }}
+              className="absolute h-40 w-40 rounded-full border-4 border-cyan-300"
+            />
+          )}
+
+          {/* Flash */}
+          {activated && (
+            <motion.div
+              initial={{
+                opacity: 0,
+              }}
+              animate={{
+                opacity: [0, 0.8, 0],
+              }}
+              transition={{
+                duration: 0.5,
+              }}
+              className="absolute inset-0 rounded-full bg-cyan-200 blur-2xl"
+            />
+          )}
+        </div>
+
+        {/* Button Text */}
+        <motion.button
+          onClick={activate}
+          whileHover={{
+            scale: 1.05,
           }}
-          animate={{
-            opacity: [0, 1, 0],
+          whileTap={{
+            scale: 0.95,
           }}
-          transition={{
-            duration: 0.6,
-            delay: 0.3,
-          }}
-          className="pointer-events-none fixed inset-0 z-50 bg-white"
-        />
-      )}
+          className="mt-16 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-10 py-4 text-lg font-bold text-white shadow-[0_0_40px_rgba(59,130,246,.4)]"
+        >
+          {activated ? "⚡ Initializing..." : "Activate Core"}
+        </motion.button>
+
+      </div>
     </section>
   );
 }

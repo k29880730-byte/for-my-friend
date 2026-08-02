@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Gift, Heart, Sparkles, Stars } from "lucide-react";
+import { Gift, Star, Sparkles } from "lucide-react";
 import { useState } from "react";
 
 export default function GiftBox() {
@@ -10,7 +10,7 @@ export default function GiftBox() {
   return (
     <section
       id="gift"
-      className="relative z-10 flex min-h-screen items-center justify-center px-6 py-32 overflow-hidden"
+      className="relative z-10 flex min-h-screen items-center justify-center overflow-hidden px-6 py-32"
     >
       <div className="max-w-5xl text-center">
 
@@ -20,16 +20,16 @@ export default function GiftBox() {
           viewport={{ once: true }}
           className="mb-5 text-5xl font-bold"
         >
-          🎁 A Little Surprise
+          🎁 Friendship Surprise
         </motion.h2>
 
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mb-16 text-lg text-pink-100"
+          className="mb-16 text-lg text-blue-100"
         >
-          Click the gift box to reveal your surprise.
+          Click the gift to reveal your Friendship Day surprise.
         </motion.p>
 
         {!opened ? (
@@ -38,7 +38,9 @@ export default function GiftBox() {
               scale: 1.08,
               rotate: [-2, 2, -2],
             }}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{
+              scale: 0.95,
+            }}
             transition={{
               rotate: {
                 repeat: Infinity,
@@ -46,14 +48,14 @@ export default function GiftBox() {
               },
             }}
             onClick={() => setOpened(true)}
-            className="mx-auto flex h-72 w-72 cursor-pointer items-center justify-center rounded-[40px] border border-white/20 bg-white/10 backdrop-blur-xl shadow-2xl"
+            className="mx-auto flex h-72 w-72 cursor-pointer items-center justify-center rounded-[40px] border border-blue-300/20 bg-white/10 backdrop-blur-xl shadow-2xl"
           >
-            <Gift className="h-36 w-36 text-pink-300" />
+            <Gift className="h-36 w-36 text-blue-300" />
           </motion.div>
         ) : (
           <AnimatePresence>
 
-            {/* Floating Hearts */}
+            {/* Floating Stars */}
             {[...Array(25)].map((_, i) => (
               <motion.div
                 key={i}
@@ -74,7 +76,7 @@ export default function GiftBox() {
                 }}
                 className="absolute text-3xl"
               >
-                ❤️
+                ⭐
               </motion.div>
             ))}
 
@@ -105,7 +107,7 @@ export default function GiftBox() {
               </motion.div>
             ))}
 
-            {/* Gift Message */}
+            {/* Final Card */}
             <motion.div
               initial={{
                 opacity: 0,
@@ -120,38 +122,41 @@ export default function GiftBox() {
               transition={{
                 duration: 0.8,
               }}
-              className="rounded-[40px] border border-white/20 bg-white/10 p-12 backdrop-blur-xl shadow-2xl"
+              className="rounded-[40px] border border-blue-300/20 bg-white/10 p-12 backdrop-blur-xl shadow-2xl"
             >
+
               <div className="mb-6 flex justify-center gap-4">
-                <Heart className="h-12 w-12 fill-pink-400 text-pink-400" />
-                <Sparkles className="h-12 w-12 text-yellow-300" />
-                <Stars className="h-12 w-12 text-pink-300" />
+                <Star className="h-12 w-12 fill-yellow-300 text-yellow-300" />
+                <Sparkles className="h-12 w-12 text-blue-300" />
+                <Gift className="h-12 w-12 text-cyan-300" />
               </div>
 
-              <h3 className="mb-8 text-5xl font-bold bg-gradient-to-r from-pink-300 via-rose-400 to-pink-500 bg-clip-text text-transparent">
-                Happy Sister's Day ❤️
+              <h3 className="mb-8 bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-500 bg-clip-text text-5xl font-bold text-transparent">
+                Happy Friendship Day 💙
               </h3>
 
-              <p className="mx-auto max-w-2xl text-xl leading-9 text-pink-100">
-                Thank you for being such a wonderful, kind and inspiring
-                person.
+              <p className="mx-auto max-w-2xl text-xl leading-9 text-blue-100">
+                Thank you for being such an amazing friend.
                 <br />
                 <br />
-                I hope your life is filled with endless happiness,
-                beautiful memories, success and love.
+                I hope your life is filled with happiness,
+                success, peace, and countless unforgettable
+                memories.
                 <br />
                 <br />
-                Never stop smiling, because your smile makes the world a
-                brighter place.
+                Keep smiling, keep believing in yourself,
+                and never stop being the wonderful person
+                you already are.
               </p>
 
-              <div className="mt-12 text-3xl font-bold text-pink-300">
-                🌸 You are truly one of a kind. 🌸
+              <div className="mt-12 text-3xl font-bold text-blue-300">
+                ⭐ Stay Awesome. Stay Happy. ⭐
               </div>
 
-              <div className="mt-8 text-lg text-pink-200">
-                — With Love, Your Brother ❤️
+              <div className="mt-8 text-lg text-blue-200">
+                — Your Friend 💙
               </div>
+
             </motion.div>
 
           </AnimatePresence>

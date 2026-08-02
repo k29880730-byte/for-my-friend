@@ -1,14 +1,9 @@
 "use client";
 
-import { useState } from "react";
-
-import Intro from "@/components/Intro";
-import Navbar from "@/components/Navbar";
-import CinematicBackground from "@/components/CinematicBackground";
-import Fireflies from "@/components/Fireflies";
-import CherryBlossoms from "@/components/CherryBlossoms";
-import Hero from "@/components/Hero";
+import AnimeBackground from "@/components/AnimeBackground";
 import Appreciation from "@/components/Appreciation";
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
 import MemoryCards from "@/components/MemoryCards";
 import MagicPortal from "@/components/MagicPortal";
 import Letter from "@/components/Letter";
@@ -17,25 +12,16 @@ import MusicPlayer from "@/components/MusicPlayer";
 import SpiderButton from "@/components/SpiderButton";
 
 export default function Home() {
-  const [showIntro, setShowIntro] = useState(true);
-
-  if (showIntro) {
-    return <Intro onFinish={() => setShowIntro(false)} />;
-  }
-
   return (
     <main className="relative min-h-screen overflow-x-hidden text-white">
-      {/* Background */}
-      <CinematicBackground />
 
-      {/* Effects */}
-      <Fireflies />
-      <CherryBlossoms />
+      {/* Background */}
+      <AnimeBackground />
 
       {/* Music */}
       <MusicPlayer />
 
-      {/* Spider Button */}
+      {/* Floating Button */}
       <SpiderButton />
 
       {/* Navbar */}
@@ -43,6 +29,7 @@ export default function Home() {
 
       {/* Main Content */}
       <div className="relative z-10">
+
         <Hero />
 
         <section id="appreciation">
@@ -64,7 +51,9 @@ export default function Home() {
         <section id="gift">
           <GiftBox />
         </section>
+
       </div>
+
     </main>
   );
 }

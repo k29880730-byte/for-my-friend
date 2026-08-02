@@ -1,28 +1,40 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Heart, Sparkles, Star, Smile } from "lucide-react";
+import {
+  Heart,
+  Shield,
+  Smile,
+  Sparkles,
+} from "lucide-react";
 
 const cards = [
   {
-    icon: Heart,
     title: "Kind Heart",
-    desc: "Your kindness makes everyone around you feel loved and valued.",
+    description:
+      "Your kindness is one of the many reasons people feel comfortable around you. You always make others feel valued and respected.",
+    icon: Heart,
+    color: "from-cyan-400 to-blue-500",
   },
   {
-    icon: Sparkles,
     title: "Always Supportive",
-    desc: "Thank you for always encouraging me and believing in me.",
+    description:
+      "Whenever someone needs help, you're always there with encouragement and positivity.",
+    icon: Shield,
+    color: "from-blue-500 to-indigo-500",
   },
   {
+    title: "Positive Energy",
+    description:
+      "Your smile and positive energy brighten every conversation and every moment.",
     icon: Smile,
-    title: "Beautiful Smile",
-    desc: "Your smile has the power to brighten even the darkest day.",
+    color: "from-sky-400 to-cyan-500",
   },
   {
-    icon: Star,
     title: "One of a Kind",
-    desc: "You are truly special, and no one can ever replace you.",
+    description:
+      "Some friends become unforgettable. You're one of those rare people who make life better just by being in it.",
+    icon: Sparkles,
+    color: "from-indigo-500 to-cyan-500",
   },
 ];
 
@@ -30,66 +42,81 @@ export default function Appreciation() {
   return (
     <section
       id="appreciation"
-      className="relative z-10 py-28 px-6"
+      className="relative px-6 py-24"
     >
       <div className="mx-auto max-w-7xl">
 
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-5 text-center text-5xl font-bold"
-        >
-          💖 Things I Appreciate
-        </motion.h2>
+        {/* Heading */}
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: .2 }}
-          viewport={{ once: true }}
-          className="mx-auto mb-16 max-w-3xl text-center text-pink-100"
-        >
-          Every moment with you has been filled with warmth, happiness and
-          unforgettable memories.
-        </motion.p>
+        <div className="text-center">
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {cards.map((card, index) => {
+          <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">
+            Appreciation
+          </p>
+
+          <h2 className="mt-5 text-4xl font-black text-white md:text-6xl">
+            Things I
+            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-500 bg-clip-text text-transparent">
+              {" "}Admire
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-300">
+            Some people make life brighter simply by being themselves.
+            These are just a few of the countless reasons why I'm grateful
+            to have a friend like you.
+          </p>
+
+        </div>
+
+        {/* Cards */}
+
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
+
+          {cards.map((card) => {
+
             const Icon = card.icon;
 
             return (
-              <motion.div
+
+              <div
                 key={card.title}
-                initial={{ opacity: 0, y: 60 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.15,
-                }}
-                viewport={{ once: true }}
-                whileHover={{
-                  y: -12,
-                  scale: 1.03,
-                }}
-                className="rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur-xl shadow-xl"
+                className="rounded-3xl border border-white/10 bg-slate-900/70 p-8 transition-transform duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
               >
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/20">
-                  <Icon className="h-8 w-8 text-pink-300" />
+
+                <div
+                  className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r ${card.color}`}
+                >
+                  <Icon
+                    size={34}
+                    className="text-white"
+                  />
                 </div>
 
-                <h3 className="mb-3 text-2xl font-bold">
+                <h3 className="mt-6 text-2xl font-bold text-white">
                   {card.title}
                 </h3>
 
-                <p className="leading-7 text-pink-100">
-                  {card.desc}
+                <div className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500" />
+
+                <p className="mt-5 leading-8 text-slate-300">
+                  {card.description}
                 </p>
-              </motion.div>
+
+                <div className="mt-8 inline-flex rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2">
+                  <span className="text-sm text-cyan-300">
+                    💙 Truly Appreciated
+                  </span>
+                </div>
+
+              </div>
+
             );
+
           })}
+
         </div>
+
       </div>
     </section>
   );
