@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
 
-const paragraphs = [
- "Happy Friendship Day, Shivam! 💙
+const letter = `Happy Friendship Day, Shivam! 💙
 
 Tu bohot accha hai. Tune social media par sabse zyada meri help ki hai. Jab bhi mujhe koi problem hoti hai, main sabse pehle tere paas hi aati hu, kyunki mujhe hamesha lagta hai ki tu kisi Spider-Man ki tarah mujhe har problem se bahar nikal lega.
 
@@ -20,8 +19,7 @@ Main dil se Bhagwan se pray karungi ki teri life me sab kuch accha ho, tu hamesh
 
 Aur last me... main sach me bohot lucky hu ki mujhe tere jaisa dost mila. Thank you for always being there. 💙
 
-— Your Friend ⭐."
-];
+— Your Friend ⭐`;
 
 export default function EnvelopeLetter() {
   const [opened, setOpened] = useState(false);
@@ -34,21 +32,20 @@ export default function EnvelopeLetter() {
 
           <div className="absolute inset-0 rounded-full bg-cyan-500/10 blur-3xl" />
 
-          <div className="relative h-[260px] w-[420px]">
+          <div className="relative h-[260px] w-[340px] sm:w-[420px]">
 
             {/* Envelope */}
-
             <div className="absolute inset-0 rounded-[30px] bg-gradient-to-br from-white to-cyan-100 shadow-xl" />
 
             <div
-              className="absolute left-0 bottom-0 h-full w-1/2 bg-cyan-100"
+              className="absolute bottom-0 left-0 h-full w-1/2 bg-cyan-100"
               style={{
                 clipPath: "polygon(0 0,100% 50%,0 100%)",
               }}
             />
 
             <div
-              className="absolute right-0 bottom-0 h-full w-1/2 bg-cyan-100"
+              className="absolute bottom-0 right-0 h-full w-1/2 bg-cyan-100"
               style={{
                 clipPath: "polygon(100% 0,0 50%,100% 100%)",
               }}
@@ -68,8 +65,7 @@ export default function EnvelopeLetter() {
               }}
             />
 
-            {/* Button */}
-
+            {/* Seal Button */}
             <button
               type="button"
               onClick={() => setOpened(true)}
@@ -88,9 +84,12 @@ export default function EnvelopeLetter() {
           </p>
 
         </div>
+
       </div>
     );
-  }  return (
+  }
+
+  return (
     <div className="mx-auto w-full max-w-5xl">
 
       <div className="rounded-[36px] border border-cyan-200 bg-white p-8 shadow-2xl md:p-14">
@@ -105,20 +104,15 @@ export default function EnvelopeLetter() {
 
         <div className="mx-auto mt-6 h-px w-40 bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
 
-        <div className="mt-10 space-y-7">
+        <div className="mt-10">
 
-          <h3 className="text-2xl font-bold text-slate-800">
+          <h3 className="mb-8 text-2xl font-bold text-slate-800">
             Dear Shivam,
           </h3>
 
-          {paragraphs.map((text, index) => (
-            <p
-              key={index}
-              className="text-lg leading-9 text-slate-700"
-            >
-              {text}
-            </p>
-          ))}
+          <p className="whitespace-pre-line text-lg leading-9 text-slate-700">
+            {letter}
+          </p>
 
         </div>
 
